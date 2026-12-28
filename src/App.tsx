@@ -1,5 +1,7 @@
+import { TodayPage } from './pages/TodayPage'
+
 function App() {
-  return <h1 className="p-4 text-2xl font-bold text-primary">Treino</h1>
+  return <TodayPage />
 }
 
 export default App
