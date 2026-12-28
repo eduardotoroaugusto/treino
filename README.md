@@ -1,32 +1,39 @@
-# React + TypeScript + Vite
+# Treino
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+App pessoal de treino de calistenia em casa (PWA). A especificação completa está em [PROJETO-app-de-treino.md](PROJETO-app-de-treino.md).
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 24 ou superior
+- npm
 
-## React Compiler
+## Comandos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Comando | O que faz |
+|---|---|
+| `npm install` | Instala as dependências (rode uma vez após clonar) |
+| `npm run dev` | Servidor de desenvolvimento em http://localhost:5173, recarrega ao salvar |
+| `npm run dev -- --host` | O mesmo, acessível pelo celular na mesma rede Wi-Fi |
+| `npm test` | Roda os testes uma vez |
+| `npm run test:watch` | Roda os testes a cada alteração |
+| `npm run lint` | Procura problemas no código (oxlint) |
+| `npm run build` | Verifica os tipos e gera a versão final em `dist/` |
+| `npm run preview` | Serve a pasta `dist/` para conferir o build |
 
-## Expanding the Oxlint configuration
+## Estrutura
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+src/
+  components/   peças visuais reutilizáveis
+  pages/        telas
+  domain/       regras puras (sem React), fáceis de testar
+  db/           banco local e dados iniciais
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Publicação
+
+O deploy é feito pela Vercel: cada `git push` na branch `main` publica uma nova versão automaticamente.
+
+## Tema de cores
+
+As cores ficam no bloco `@theme` de `src/index.css`. Os componentes usam apenas os nomes (`bg-primary`, `text-muted`...), então trocar o tema é editar só esse bloco.
